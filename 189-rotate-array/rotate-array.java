@@ -2,9 +2,16 @@ class Solution {
     public void rotate(int[] arr , int k){
         int n = arr.length;
         k = k%n;
+
         reverse(arr,0,n-1);
         reverse(arr,0,k-1);
         reverse(arr,k,n-1);
+
+
+        // reverse(arr,k,n-1);
+        // reverse(arr,0,k-1);
+        // reverse(arr,0,n-1);
+
 
     }
 
@@ -18,3 +25,7 @@ class Solution {
         }
     }
 }
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
