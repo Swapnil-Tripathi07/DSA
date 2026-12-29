@@ -1,21 +1,23 @@
 class Solution {
-    public int[] twoSum(int[] nums, int target) {
-        return twosum(nums,target);
-    }
+    public int[] twoSum(int[] arr, int target) {
+        int len = arr.length;
+        int start = 0;
+        int end = 0;
 
-    public static int[] twosum(int[] arr , int target){
-        HashMap<Integer,Integer> map = new HashMap<>();
-        for(int i = 0 ; i<arr.length ; i++){
-            int sum = target-arr[i];
-            if(map.containsKey(sum)){
-                return new int[]{map.get(sum),i};
+        for(int i = 0 ; i<len-1 ; i++){
+            for(int j = i+1 ;j<len ; j++){
+                if(arr[i] + arr[j] == target){
+                    start = i;
+                    end = j;
+                    break;
+                }
             }
-            map.put(arr[i],i);
         }
-        return new int[]{-1};
+        int[] answer = new int[2];
+        answer[0]= start;
+        answer[1] = end;
+
+        return answer;
+
     }
 }
-
-// Synced seamlessly with LeetHub Pro
-// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
-// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
